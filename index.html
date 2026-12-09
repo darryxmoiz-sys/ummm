@@ -54,7 +54,7 @@ input{width:100%;max-width:280px;font:700 1.2rem var(--b);text-align:center;padd
 .polaroid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
 .meter{position:relative;width:min(100%,300px);height:16px;border-radius:16px;background:#fff;border:2px solid var(--gold);overflow:hidden}
 .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb3da,var(--gold))}
-.meter .thr{position:absolute;left:40%;top:0;bottom:0;width:3px;background:var(--ink)}
+.meter .thr{position:absolute;left:25%;top:0;bottom:0;width:3px;background:var(--ink)}
 .row{display:flex;gap:12px;align-items:center}
 .note{background:var(--cream);color:var(--ink);font:500 1.5rem/1.35 var(--h);padding:26px 22px;border-radius:6px;text-align:left;width:100%;white-space:pre-line;box-shadow:0 14px 30px #a8005c44}
 .sky h2{font-size:1.75rem;color:#b00062;letter-spacing:.04em}
@@ -265,7 +265,7 @@ function cake(){
     catch(e){return micFail("Couldn't reach the mic. Allow it and reload, or tap below to blow instead.")}
     const AC=window.AudioContext||window.webkitAudioContext,ctx=new AC(),an=ctx.createAnalyser();
     an.fftSize=1024;ctx.createMediaStreamSource(stream).connect(an);ctx.resume&&ctx.resume();
-    const buf=new Float32Array(an.fftSize),flames=[...svg.querySelectorAll('.fl')],THR=.16,NEED=.6;
+    const buf=new Float32Array(an.fftSize),flames=[...svg.querySelectorAll('.fl')],THR=.10,NEED=.6;
     let charge=0,last=performance.now(),alive=true;
     stopMic=()=>{alive=false;stream.getTracks().forEach(t=>t.stop());ctx.close().catch(()=>{});stopMic=()=>{}};
     $('#blow').hidden=true;$('#mt').hidden=false;
@@ -294,4 +294,3 @@ function burst(colors){
 setInterval(()=>{if(document.hidden)return;const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.cssText=`left:${Math.random()*95}%;font-size:${12+Math.random()*18}px;animation-duration:${6+Math.random()*5}s`;h.onanimationend=()=>h.remove();document.body.appendChild(h)},900);
 envelope();
 </script>
-  
